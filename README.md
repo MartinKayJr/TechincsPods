@@ -68,10 +68,17 @@ AA 13 00 00 0D 01 00 0C 00 0B 05 04 0B 11 13 18 06 1B 1C 27 28
 
 ### Install
 
-1. Install the APK
+1. Download and install the signed APK from [GitHub Releases](https://github.com/MartinKayJr/TechincsPods/releases/latest).
 2. Enable the module in LSPosed with scope: `com.android.bluetooth`, `com.milink.service`, `com.xiaomi.bluetooth`, `com.android.settings`
 3. Reboot
 4. Connect your Technics earphones via Bluetooth
+
+### Publish a release
+
+1. Bump `versionCode` and `versionName` in `app/build.gradle.kts` and push the change to `master`.
+2. Open [Build Release APK](https://github.com/MartinKayJr/TechincsPods/actions/workflows/build.yml) and select **Run workflow** on `master`, or push a tag matching `v<versionName>` (e.g. `v1.1.0`).
+
+The workflow signs and verifies the APK, then publishes it with a SHA-256 checksum. Manual runs on `master` create the tag from the APK version. Branch pushes and pull requests only build the APK.
 
 ### Credits
 
@@ -142,10 +149,17 @@ TechnicsPods 挂钩四个包：
 
 ### 安装
 
-1. 安装 APK
+1. 从 [GitHub Releases](https://github.com/MartinKayJr/TechincsPods/releases/latest) 下载并安装已签名的 APK。
 2. 在 LSPosed 中启用模块，作用域选择：`com.android.bluetooth`、`com.milink.service`、`com.xiaomi.bluetooth`、`com.android.settings`
 3. 重启设备
 4. 通过蓝牙连接你的 Technics 耳机
+
+### 发布新版本
+
+1. 在 `app/build.gradle.kts` 中递增 `versionCode`、更新 `versionName`，将改动推送到 `master`。
+2. 在 [Build Release APK](https://github.com/MartinKayJr/TechincsPods/actions/workflows/build.yml) 页面选择 **Run workflow** 并在 `master` 上运行，或推送与版本一致的 `v<versionName>` 标签（如 `v1.1.0`）。
+
+工作流会为 APK 签名并验签，将 APK 和 SHA-256 校验文件一起发布到 Releases。在 `master` 上手动运行时会根据 APK 版本自动创建标签。普通分支推送和 PR 只触发构建。
 
 ### 致谢
 
